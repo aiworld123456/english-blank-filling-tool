@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英文文章填空练习工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-icon">☀️</div>
+            <h1>✨ 英文文章填空练习工具</h1>
+            <p class="subtitle">上传英文文章，自动生成填空练习，辅助背诵</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：输入区域 -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <div class="icon-left">⭐</div>
+                    <h2>原文输入</h2>
+                </div>
+                
+                <div class="input-section">
+                    <div class="input-method-tabs">
+                        <button class="tab-btn active" data-tab="upload">上传文件</button>
+                        <button class="tab-btn" data-tab="paste">粘贴文本</button>
+                    </div>
+
+                    <div class="tab-content active" id="upload-tab">
+                        <div class="file-upload-area" id="upload-area">
+                            <input type="file" id="file-input" accept=".txt" style="display: none;">
+                            <div class="upload-placeholder">
+                                <div class="luxury-icon">🌙</div>
+                                <p>点击或拖拽文件到这里上传</p>
+                                <p class="hint">支持 .txt 格式</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="paste-tab">
+                        <textarea id="text-input" placeholder="在这里粘贴你的英文文章..."></textarea>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-primary" id="generate-btn">✨ 生成填空练习</button>
+                        <button class="btn btn-secondary" id="regenerate-btn" style="display: none;">🔄 重新生成</button>
+                    </div>
+                </div>
+
+                <!-- 原文显示区域 -->
+                <div class="original-text-section" id="original-section" style="display: none;">
+                    <div class="panel-header">
+                        <div class="icon-left">🌙</div>
+                        <h2>原文内容</h2>
+                    </div>
+                    <div class="original-content" id="original-content"></div>
+                </div>
+            </div>
+
+            <!-- 右侧：练习区域 -->
+            <div class="right-panel">
+                <div class="panel-header">
+                    <div class="icon-right">⭐</div>
+                    <h2>填空练习</h2>
+                </div>
+
+                <div class="result-section" id="result-section" style="display: none;">
+                    <div class="result-controls">
+                        <div class="blank-ratio-control">
+                            <label for="blank-ratio">挖空比例: <span id="ratio-value">30%</span></label>
+                            <input type="range" id="blank-ratio" min="10" max="60" value="30">
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary" id="check-btn">✓ 检查答案</button>
+                            <button class="btn btn-secondary" id="show-answer-btn">👁️ 显示答案</button>
+                            <button class="btn btn-secondary" id="hide-answer-btn" style="display: none;">🙈 隐藏答案</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-bar">
+                        <span id="total-words">📝 总词数: 0</span>
+                        <span id="blank-count">🎯 空白数: 0</span>
+                        <span id="correct-count" style="display: none;">✅ 正确: 0</span>
+                        <span id="wrong-count" style="display: none;">❌ 错误: 0</span>
+                    </div>
+
+                    <div class="exercise-content" id="exercise-content"></div>
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">⭐</div>
+                    <p>请在左侧输入或上传文章后生成填空练习</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 撒花效果容器 -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
